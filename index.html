@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Permisos · Aguascalientes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f2f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER INSTITUCIONAL ===== */
+        .main-header {
+            background: linear-gradient(145deg, #0a2946 0%, #1a3d61 100%);
+            padding: 0 0 10px 0;
+            border-bottom: 4px solid #c9a23d;
+            box-shadow: 0 6px 20px rgba(0, 20, 40, 0.20);
+            position: relative;
+        }
+
+        .main-header::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -5%;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(201, 162, 61, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .header-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0 6px 0;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-wrapper {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(2px);
+            padding: 6px 14px 6px 10px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .logo-wrapper:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(201, 162, 61, 0.4);
+        }
+
+        .logo {
+            max-height: 64px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+            transition: transform 0.2s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .brand-text {
+            color: white;
+            line-height: 1.2;
+        }
+
+        .brand-text .title-main {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-text .title-main .gov-tag {
+            background: #c9a23d;
+            color: #0a2946;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .brand-text .sub-head {
+            font-size: 0.8rem;
+            font-weight: 300;
+            opacity: 0.8;
+            letter-spacing: 0.8px;
+            margin-top: -2px;
+        }
+
+        .header-badge {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 6px 22px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 400;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+        }
+
+        .badge-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #4ade80;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #4ade80aa;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0% { opacity: 0.6; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.15); }
+            100% { opacity: 0.6; transform: scale(0.95); }
+        }
+
+        /* ===== TÍTULO PRINCIPAL ===== */
+        .hero-title {
+            text-align: center;
+            margin: 32px 0 10px 0;
+        }
+
+        .hero-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2946;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-title h1 .sub-label {
+            font-size: 0.9rem;
+            font-weight: 400;
+            background: #e6eaef;
+            padding: 4px 18px;
+            border-radius: 40px;
+            color: #1e3a5f;
+            letter-spacing: 0.3px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #475569;
+            font-size: 1rem;
+            margin-bottom: 28px;
+            font-weight: 300;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 18px;
+        }
+
+        /* ===== BUSCADOR ===== */
+        .search-container {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 10px 32px rgba(0, 20, 40, 0.06);
+            margin-bottom: 36px;
+            max-width: 620px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #e9edf2;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-container:hover {
+            box-shadow: 0 16px 40px rgba(0, 20, 40, 0.10);
+        }
+
+        .search-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0a2946;
+            margin-bottom: 22px;
+            text-align: center;
+            letter-spacing: 0.2px;
+        }
+
+        .search-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .input-with-button {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        input[type="text"] {
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            flex: 1;
+            background: #fafcff;
+            color: #0a2946;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #c9a23d;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(201, 162, 61, 0.18);
+            background: white;
+        }
+
+        .search-button {
+            background: linear-gradient(145deg, #0a2946, #1a3d61);
+            color: white;
+            border: none;
+            padding: 0 34px;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 14px rgba(10, 41, 70, 0.25);
+        }
+
+        .search-button:hover {
+            background: linear-gradient(145deg, #0f3457, #1f4a74);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(10, 41, 70, 0.35);
+        }
+
+        .search-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(10, 41, 70, 0.2);
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .validation-error {
+            color: #b91c1c;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+            background: #fee2e2;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 14px 20px;
+            border-radius: 16px;
+            margin-top: 18px;
+            border-left: 6px solid #b91c1c;
+            display: none;
+            font-weight: 500;
+        }
+
+        /* ===== RESULTADOS ===== */
+        .results-container {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 34px;
+            box-shadow: 0 10px 32px rgba(0, 20, 40, 0.05);
+            display: none;
+            border: 1px solid #e9edf2;
+            margin-top: 10px;
+        }
+
+        .results-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0a2946;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #c9a23d;
+            padding-bottom: 12px;
+            letter-spacing: 0.2px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 14px 28px;
+        }
+
+        .result-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+        }
+
+        .result-value {
+            color: #0a2946;
+            font-size: 1rem;
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            text-align: center;
+            padding: 36px;
+            color: #475569;
+            display: none;
+        }
+
+        .spinner {
+            border: 5px solid #e9edf2;
+            border-radius: 50%;
+            border-top: 5px solid #c9a23d;
+            width: 44px;
+            height: 44px;
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 18px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 44px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            padding: 20px 0 30px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 820px) {
+            .header-grid {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .header-badge {
+                align-self: flex-start;
+                padding: 4px 18px;
+                font-size: 0.8rem;
+            }
+
+            .brand-text .title-main {
+                font-size: 1.3rem;
+                flex-wrap: wrap;
+            }
+
+            .hero-title h1 {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .search-container {
+                padding: 22px 18px;
+            }
+
+            .input-with-button {
+                flex-direction: column;
+            }
+
+            .search-button {
+                justify-content: center;
+                padding: 16px;
+                width: 100%;
+            }
+
+            .results-container {
+                padding: 18px 16px;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-text .title-main {
+                font-size: 1.1rem;
+            }
+
+            .logo {
+                max-height: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER INSTITUCIONAL -->
+    <header class="main-header">
+        <div class="container header-grid">
+            <div class="brand">
+                <div class="logo-wrapper">
+                    <img src="https://i.postimg.cc/W3p8JNDv/IMG-4002.jpg" alt="Logo Aguascalientes" class="logo">
+                </div>
+                <div class="brand-text">
+                    <div class="title-main">
+                        Aguascalientes
+                        <span class="gov-tag">Gobierno</span>
+                    </div>
+                    <div class="sub-head">Secretaría de Movilidad · Permisos Digitales</div>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="badge-dot"></span>
+                <span><strong>Validación oficial</strong></span>
+                <span style="opacity:0.4;margin:0 6px;">|</span>
+                <span>2026</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero-title">
+            <h1>
+                Verificación de Permisos
+                <span class="sub-label">consulta inmediata</span>
+            </h1>
+        </div>
+        <p class="subtitle">
+            Ingresa el número de folio para conocer el estado de tu permiso
+        </p>
+
+        <div class="search-container">
+            <h2 class="search-title">Buscar por folio</h2>
+            <form class="search-form" id="searchForm">
+                <div class="form-group">
+                    <label for="folio">Número de folio (5 dígitos)</label>
+                    <div class="input-with-button">
+                        <input type="text" id="folio" name="folio" placeholder="Ej: 38970" maxlength="5" required>
+                        <button type="submit" class="search-button">Buscar</button>
+                    </div>
+                    <div class="validation-error" id="folioError">
+                        El folio debe contener exactamente 5 dígitos numéricos.
+                    </div>
+                    <p class="form-hint">Solo se permiten números (máximo 5 dígitos)</p>
+                </div>
+            </form>
+            <div class="error-message" id="errorMessage">
+                Folio no encontrado. Verifica el número e intenta nuevamente.
+            </div>
+        </div>
+
+        <div class="loading" id="loadingMessage">
+            <div class="spinner"></div>
+            <p>Consultando la Base de Datos ...</p>
+        </div>
+
+        <div class="results-container" id="resultsContainer">
+            <h2 class="results-title">Información del Permiso</h2>
+            <div class="results-grid" id="resultsGrid">
+                <!-- generado por JS -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 · Gobierno del Estado de Aguascalientes · Verificación de Permisos</p>
+            <p style="font-size:0.75rem; opacity:0.6; margin-top:4px;">Folio de 5 dígitos · Datos oficiales</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== BASE DE DATOS (EJEMPLO) =====
+        const datosEjemplo = {
+            "65910": { "Propietario": "MARTA DURON PASILLAS", "Número de serie / VIN": "3NIED31S4K444305", "Marca del vehículo": "NISSAN", "Modelo": "TSURU", "Año": "2002", "Color": "ROJO", "Número de permiso": "65910", "Vigencia del permiso": "07 de Noviembre de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "07 de Diciembre de 2026", "Tipo de permiso": "Vigente", "Placas": "S/P" },
+            "02725": { "Propietario": "JUANA PATRICIA PADILLA MACIAS", "Número de serie / VIN": "3SCK2AEH3P1012422", "Marca del vehículo": "ITALIKA", "Modelo": "DT 150 SPORT", "Año": "2023", "Color": "ROJO/NEGRO", "Número de permiso": "02725", "Vigencia del permiso": "13 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "13 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "S/P" },
+            "09725": { "Propietario": "RAFAEL ALEXANDER ORTEGA ALVARADO", "Número de serie / VIN": "3VWRH09M4YM019677", "Marca del vehículo": "VOLKSWAGEN", "Modelo": "JETTA A4 GL", "Año": "2000", "Color": "NEGRO ONIX", "Número de permiso": "09725", "Vigencia del permiso": "13 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "13 de Febrero de 2026", "Tipo de permiso": "Publico", "Placas": "S/P" },
+            "32725": { "Propietario": "JOSE DE JESUS NUNGARAY MENDOZA", "Número de serie / VIN": "1N4AL2AP5BN496153", "Marca del vehículo": "NISSAN", "Modelo": "ALTIMA", "Año": "2011", "Color": "NEGRO", "Número de permiso": "32725", "Vigencia del permiso": "14 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "14 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "S/P" },
+            "95521": { "Propietario": "ABEL ROSALES CALVILLO", "Número de serie / VIN": "3VWCC21CXYM457980", "Marca del vehículo": "VOLKSWAGEN", "Modelo": "BTTLE", "Año": "2000", "Color": "AZUL", "Número de permiso": "95521", "Vigencia del permiso": "15 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "15 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "90721": { "Propietario": "ABEL ROSALES CALVILLO", "Número de serie / VIN": "LLCK5FLD0NA102405", "Marca del vehículo": "ITALIKA", "Modelo": "250Z", "Año": "2022", "Color": "NEGRO", "Número de permiso": "90721", "Vigencia del permiso": "14 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "14 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "00521": { "Propietario": "ERIK JONATHAN REGALADO", "Número de serie / VIN": "3MUA0PBD3S1011026", "Marca del vehículo": "VENTO", "Modelo": "XPRESS 170", "Año": "2025", "Color": "NEGRO", "Número de permiso": "00521", "Vigencia del permiso": "16 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "16 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "97210": { "Propietario": "SERGIO ALAN VARGAS CHAVEZ", "Número de serie / VIN": "3SCK2AEH1N1010826", "Marca del vehículo": "ITALIKA", "Modelo": "DT 150", "Año": "2025", "Color": "ROJO/NEGRO", "Número de permiso": "97210", "Vigencia del permiso": "16 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "16 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "99410": { "Propietario": "JUAN MANUEL RODRIGUEZ BARCENAS", "Número de serie / VIN": "LLCK2AER2NA102505", "Marca del vehículo": "ITALIKA", "Modelo": "S/L", "Año": "2022", "Color": "GRIS", "Número de permiso": "99410", "Vigencia del permiso": "16 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "16 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "91045": { "Propietario": "VICTOR MANUEL GUERRERO HERRERA", "Número de serie / VIN": "3SCK5ALB9N1002317", "Marca del vehículo": "ITALIKA", "Modelo": "150Z", "Año": "2021", "Color": "VERDE/NEGRO", "Número de permiso": "91045", "Vigencia del permiso": "17 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "17 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "00845": { "Propietario": "JOSE MIGUEL LOPEZ GONZÁLEZ", "Número de serie / VIN": "WBAVB11006VB66440", "Marca del vehículo": "BMW", "Modelo": "325IA PROGRESSIVE", "Año": "2006", "Color": "AZUL", "Número de permiso": "00845", "Vigencia del permiso": "18 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "18 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "15378": { "Propietario": "SERGIO LOPEZ", "Número de serie / VIN": "1N4AB41D3SC785659", "Marca del vehículo": "NISSAN", "Modelo": "SENTRA", "Año": "1995", "Color": "BLANCO", "Número de permiso": "15378", "Vigencia del permiso": "20 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "20 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "03378": { "Propietario": "ROBERTO DIAZ RODRÍGUEZ", "Número de serie / VIN": "LSJA36E98PZ041020", "Marca del vehículo": "MG", "Modelo": "EXCITE AT", "Año": "2023", "Color": "BLANCO YORK", "Número de permiso": "03378", "Vigencia del permiso": "20 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "20 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "29158": { "Propietario": "AMERICA ADILENE SOTO MUÑOZ", "Número de serie / VIN": "3SCK59LA8N1042684", "Marca del vehículo": "ITALIKA", "Modelo": "N/A", "Año": "2022", "Color": "AZUL", "Número de permiso": "29158", "Vigencia del permiso": "21 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "21 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "44018": { "Propietario": "JOSE MANUEL RANGEL MÁRQUEZ", "Número de serie / VIN": "3GNEC12077G283459", "Marca del vehículo": "AVALACH", "Modelo": "N/A", "Año": "2007", "Color": "BLANCO", "Número de permiso": "44018", "Vigencia del permiso": "23 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "23 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "27018": { "Propietario": "ENRIQUE VELA ARIZMENDI", "Número de serie / VIN": "3SCK2AET8S1025694", "Marca del vehículo": "ITALIKA", "Modelo": "FT150 TS", "Año": "2025", "Color": "NEGRO", "Número de permiso": "27018", "Vigencia del permiso": "21 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "21 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "66013": { "Propietario": "JOANA MARIA ESTRADA PASILLAS", "Número de serie / VIN": "3SCK19AB3R1003742", "Marca del vehículo": "ITALIKA", "Modelo": "D125", "Año": "2023", "Color": "BLANCO/CELESTE", "Número de permiso": "66013", "Vigencia del permiso": "24 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "24 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "99713": { "Propietario": "CARMEN SONIA DELGADO VELA", "Número de serie / VIN": "1GCBS14E6J2197728", "Marca del vehículo": "CHEVROLET", "Modelo": "S10", "Año": "1988", "Color": "ROJO", "Número de permiso": "99713", "Vigencia del permiso": "26 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "26 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "99113": { "Propietario": "ERIK ALVARO PEREZ GONZÁLEZ", "Número de serie / VIN": "8AWJC09E65A693340", "Marca del vehículo": "VOLKSWAGEN", "Modelo": "DERBY SEDAN", "Año": "2005", "Color": "GRIS", "Número de permiso": "99113", "Vigencia del permiso": "27 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "27 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "66844": { "Propietario": "MANUEL JESUS DELGADO VALDES", "Número de serie / VIN": "1FTCR10A4SUA38991", "Marca del vehículo": "FORD", "Modelo": "RANGER", "Año": "1995", "Color": "BLANCO", "Número de permiso": "66844", "Vigencia del permiso": "28 de Febrero de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "28 de Marzo de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "40195": { "Propietario": "EFRAIN SANCHEZ CEDILLO", "Número de serie / VIN": "JN1BE6DSXK9034943", "Marca del vehículo": "NISSAN", "Modelo": "NV 350", "Año": "2019", "Color": "BLANCO", "Número de permiso": "40195", "Vigencia del permiso": "04 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "04 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "01957": { "Propietario": "IVAN ALEJANDRO HERNANDEZ RINCON", "Número de serie / VIN": "1B3BS46C75D267326", "Marca del vehículo": "DODGE", "Modelo": "NEON", "Año": "2005", "Color": "ROJO", "Número de permiso": "01957", "Vigencia del permiso": "03 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "03 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "41197": { "Propietario": "ERIK ALVARO PEREZ GONZÁLEZ", "Número de serie / VIN": "3SCTCSDA6B1000039", "Marca del vehículo": "ITALIKA", "Modelo": "CS125", "Año": "2011", "Color": "NARANJA", "Número de permiso": "41197", "Vigencia del permiso": "03 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "03 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "91057": { "Propietario": "OSVALDO RUBEN VALDEZ JUÁREZ", "Número de serie / VIN": "1MPM608697", "Marca del vehículo": "VOLKSWAGEN", "Modelo": "JETTA GLS", "Año": "1993", "Color": "NEGRO", "Número de permiso": "91057", "Vigencia del permiso": "05 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "05 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "88092": { "Propietario": "JESSICA SANTACRUZ MACIAS", "Número de serie / VIN": "2GNAL9EK7G6139111", "Marca del vehículo": "CHEVROLET", "Modelo": "EQUINOX", "Año": "2016", "Color": "IRIDIO METALICO", "Número de permiso": "88092", "Vigencia del permiso": "05 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "05 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "06935": { "Propietario": "JULIO CESAR TRINIDAD SIGALA", "Número de serie / VIN": "LS5A3DKR6SA965602", "Marca del vehículo": "CHANGAN", "Modelo": "CS35 PLUS", "Año": "2025", "Color": "BLANCO NIEVE", "Número de permiso": "06935", "Vigencia del permiso": "06 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "06 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "08456": { "Propietario": "REYNALDO ESQUIVEL GARCIA", "Número de serie / VIN": "9BWLB01J254000764", "Marca del vehículo": "VOLKSWAGEN", "Modelo": "GOLF", "Año": "2005", "Color": "NEGRO ONIX", "Número de permiso": "08456", "Vigencia del permiso": "07 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "07 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "88578": { "Propietario": "FERNANDO CONTRERAS MÉNDEZ", "Número de serie / VIN": "3SCK3AJB0R1007579", "Marca del vehículo": "ITALIKA", "Modelo": "RC150", "Año": "2024", "Color": "ROJO", "Número de permiso": "88578", "Vigencia del permiso": "09 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "09 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "20649": { "Propietario": "FERNANDO SIGALA MELENDEZ", "Número de serie / VIN": "JN1PB12S3EU614959", "Marca del vehículo": "NISSAN", "Modelo": "SENTRA", "Año": "1984", "Color": "GRIS", "Número de permiso": "20649", "Vigencia del permiso": "07 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "07 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "81024": { "Propietario": "DANIEL ALEJANDRO CRUZ ARELLANO", "Número de serie / VIN": "3MUCDCBD1T1001585", "Marca del vehículo": "VENTO", "Modelo": "SPECTRA 125", "Año": "2025", "Color": "GRIS", "Número de permiso": "20649", "Vigencia del permiso": "12 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "12 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "39103": { "Propietario": "ROGELIO MONTOYA ZAMORA   ", "Número de serie / VIN": "3MUAHNBD8S1037229", "Marca del vehículo": "VENTO", "Modelo": "RYDER", "Año": "2025", "Color": "AMARILLO/NEGRO", "Número de permiso": "39103", "Vigencia del permiso": "13 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "13 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "36282": { "Propietario": "ARTURO COSTILLA DE LA ROSA", "Número de serie / VIN": "0LB1215710", "Marca del vehículo": "NISSAN", "Modelo": "TSURU", "Año": "1990", "Color": "AMARILLO", "Número de permiso": "36282", "Vigencia del permiso": "14 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "14 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "77910": { "Propietario": "EDUARDO CAMPOS LERMA", "Número de serie / VIN": "LT041310", "Marca del vehículo": "CHRYSLER", "Modelo": "NEW YORKER", "Año": "1990", "Color": "ARENA", "Número de permiso": "77910", "Vigencia del permiso": "24 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "24 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "64920": { "Propietario": "SIN ESPECIFICAE", "Número de serie / VIN": "1B4HS28Y4WF159593", "Marca del vehículo": "DODGE", "Modelo": "DURANGO", "Año": "1998", "Color": "GRIS PLATA", "Número de permiso": "64920", "Vigencia del permiso": "24 de Marzo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "24 de Abril de 2026", "Tipo de permiso": "Público", "Placas": "N/A" },
+            "00482": { "Propietario": "CARLOS ALFREDO MARTINEZ GUTIERREZ", "Número de serie / VIN": "9BWCC05X15T042859", "Marca del vehículo": "VOLKSWAGEN", "Modelo": "POINTER", "Año": "2005", "Color": "BLANCO", "Número de permiso": "00482", "Vigencia del permiso": "02 de Abril de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "02 de Mayo de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "70840": { "Propietario": " JOSE DE JESUS MARTINEZ LOPEZ", "Número de serie / VIN": "3BNH017B62K010939", "Marca del vehículo": "RENAULT", "Modelo": "SCENIC", "Año": "2002", "Color": "ROJO", "Número de permiso": "70840", "Vigencia del permiso": "10 de Abril de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "10 de Mayo de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "001100225": { "Propietario": " BBC DE JESUS MARTINEZ LOPEZ", "Número de serie / VIN": "3BNH017B62K010939", "Marca del vehículo": "RENAULT", "Modelo": "SCENIC", "Año": "2002", "Color": "ROJO", "Número de permiso": "70840", "Vigencia del permiso": "10 de Abril de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "10 de Mayo de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "53859": { "Propietario": " ENRIQUE VAZQUEZ LOPEZ", "Número de serie / VIN": "1P3BA46K8KF540900", "Marca del vehículo": "CHRYSLER", "Modelo": "SEDAN", "Año": "1989", "Color": "NEGRO", "Número de permiso": "53859", "Vigencia del permiso": "15 de Abril de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "15 de Mayo de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "00240": { "Propietario": "JAVIER SOTO MARTINEZ", "Número de serie / VIN": "93cxm8026bc143108", "Marca del vehículo": "CHEVROLET ", "Modelo": "TORNADO", "Año": "2011", "Color": "AZUL", "Número de permiso": "00240", "Vigencia del permiso": "21 de Abril de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "21 de Mayo de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "99240": { "Propietario": "JORGE DE LUNA", "Número de serie / VIN": "JT4RN55S3E5019829", "Marca del vehículo": "TOYOTA ", "Modelo": "PICK UP", "Año": "1984", "Color": "BLANCO", "Número de permiso": "99240", "Vigencia del permiso": "23 de Abril de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "23 de Mayo de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "73357": { "Propietario": "FERNANDO ZAPATA CHAVEZ", "Número de serie / VIN": "3SCPFTEE7K1092844", "Marca del vehículo": "ITALIKA ", "Modelo": "FT150", "Año": "2019", "Color": "NEGRO", "Número de permiso": "73357", "Vigencia del permiso": "24 de Abril de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "24 de Mayo de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "64829": { "Propietario": "YEIRI ELIZABETH LOPEZ LOPEZ", "Número de serie / VIN": "MD637AE74T2AD2695", "Marca del vehículo": "TVS ", "Modelo": "RTR 160", "Año": "2026", "Color": "BLK", "Número de permiso": "64829", "Vigencia del permiso": "02 de Mayo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "02 de Junio de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "83529": { "Propietario": "LUIS FERNANDO GARCIA FLORES", "Número de serie / VIN": "3SCK63HMXT1020205", "Marca del vehículo": "ITALIKA ", "Modelo": "AT125", "Año": "2026", "Color": "GRAFITO", "Número de permiso": "83529", "Vigencia del permiso": "08 de Mayo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "08 de Junio de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "60285": { "Propietario": "JERRY JOSE CRUZ AGUILAR", "Número de serie / VIN": "3SCK59LAXM1043141", "Marca del vehículo": "ITALIKA ", "Modelo": "WZ125", "Año": "2021", "Color": "AZUL/NEGRO", "Número de permiso": "60285", "Vigencia del permiso": "10 de Mayo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "10 de Junio de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "73029": { "Propietario": "JONATHAN ESTEBAN HERNANDEZ LOPEZ", "Número de serie / VIN": "3VWLW6AJ5EM299590", "Marca del vehículo": "VOLKSWAGEN ", "Modelo": "JETTA", "Año": "2014", "Color": "GRIS", "Número de permiso": "73029", "Vigencia del permiso": "14 de Mayo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "14 de Junio de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "02738": { "Propietario": "MARIO JORGE FLORES OLMOS", "Número de serie / VIN": "3SCK2AEH4N1009072", "Marca del vehículo": "ITALIKA ", "Modelo": "150", "Año": "2022", "Color": "ROJO", "Número de permiso": "02738", "Vigencia del permiso": "19 de Mayo de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "19 de Junio de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "84024": { "Propietario": "LUIS SAMUEL LOPEZ FLORES", "Número de serie / VIN": "1FABP33POYW394094", "Marca del vehículo": "FORD ", "Modelo": "FOCUS", "Año": "2000", "Color": "BLANCO", "Número de permiso": "84024", "Vigencia del permiso": "12 de Junio de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "12 de Julio de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "82103": { "Propietario": "MARTHA LILIANA LOPEZ VALERIO", "Número de serie / VIN": "3SCK3GJF3S1001996", "Marca del vehículo": "ITALIKA", "Modelo": "TC 300", "Año": "2025", "Color": "NEGRO", "Número de permiso": "82103", "Vigencia del permiso": "23 de Junio de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "23 de Julio de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "02196": { "Propietario": "MARIA GUADALUPE VAZQUEZ LOPEZ", "Número de serie / VIN": "JM1BL1U59B1394011", "Marca del vehículo": "MAZDA", "Modelo": "MAZDAS 4P", "Año": "´2011", "Color": "ROJO FUGAZ", "Número de permiso": "02196", "Vigencia del permiso": "27 de Junio de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "27 de Julio de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "95017": { "Propietario": "MARCO ANTONIO SALAZAR", "Número de serie / VIN": "MHFAB1BY8P3048804", "Marca del vehículo": "TOYOTA", "Modelo": "AVANZA", "Año": "´2023", "Color": "ROJO", "Número de permiso": "95017", "Vigencia del permiso": "07 de Agosto de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "07 de Septiembre de 2026", "Tipo de permiso": "Público", "Placas": " N/A" },
+            "39504": { "Propietario": "ENRIQUE VELA ARIZMENDI", "Número de serie / VIN": "3SCK2AET8S1025694", "Marca del vehículo": "ITALIKA", "Modelo": "FT150 TS", "Año": "2025", "Color": "NEGRO", "Número de permiso": "39504", "Vigencia del permiso": "08 de Agosto de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "08 de Septiembre de 2026", "Tipo de permiso": "Para circular sin placas por 30 dias", "Placas": " N/A" },
+            "19475": { "Propietario": "EZEQUIEL VILLA BETANCOURT", "Número de serie / VIN": "1D4PT4GK8BW589631", "Marca del vehículo": "DODGE", "Modelo": "NITRO", "Año": "2011", "Color": "BLANCO", "Número de permiso": "19475", "Vigencia del permiso": "09 de Agosto de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "09 de Septiembre de 2026", "Tipo de permiso": "Para circular sin placas por 30 dias", "Placas": " N/A" },
+            "67184": { "Propietario": "JOSÉ MANUEL HERMOSILLO GALLEGOS", "Número de serie / VIN": "3SCK26EN1T2003093", "Marca del vehículo": "ITALIKA", "Modelo": "FT150", "Año": "2026", "Color": "ROJO", "Número de permiso": "67184", "Vigencia del permiso": "14 de Agosto de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "14 de Septiembre de 2026", "Tipo de permiso": "Para circular sin placas por 30 dias", "Placas": " N/A" },
+            "27381": { "Propietario": "EMMANUEL ANTONIO VEGA VIDALES", "Número de serie / VIN": "1FUBGDD59FLGB0298", "Marca del vehículo": "FREIGHTLINER", "Modelo": "CASCADIA", "Año": "2014", "Color": "VERDE/BLANCO", "Número de permiso": "27381", "Vigencia del permiso": "12 de Noviembre de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "12 de Diciembre de 2026", "Tipo de permiso": "Para circular sin placas por 30 dias", "Placas": " N/A" },
+            "91056": { "Propietario": "EMMANUEL ANTONIO VEGA VIDALES", "Número de serie / VIN": "AX-02295", "Marca del vehículo": "WILLSCOT", "Modelo": "CASETA MOVIL", "Año": "2011", "Color": "BLANCO", "Número de permiso": "91056", "Vigencia del permiso": "12 de Noviembre de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "12 de Diciembre de 2026", "Tipo de permiso": "Para circular sin placas por 30 dias", "Placas": " N/A" },
+            "18492": { "Propietario": "RIGOBERTO LÓPEZ MEDINA", "Número de serie / VIN": "LLCK5FXPA118355", "Marca del vehículo": "ITALIKA", "Modelo": "250 SZ", "Año": "2023", "Color": "AMARILLO/NEGRO", "Número de permiso": "18492", "Vigencia del permiso": "25 de Agosto de 2026", "Estado del permiso": "Vigente", "Fecha de expedición": "25 de Septiembre de 2026", "Tipo de permiso": "Para circular sin placas por 30 dias", "Placas": " N/A" }
+        };
+
+        // ===== VALIDACIÓN =====
+        function validarFolio(folio) {
+            return /^\d{5}$/.test(folio);
+        }
+
+        document.getElementById('folio').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+            if (this.value.length > 5) this.value = this.value.slice(0, 5);
+            document.getElementById('folioError').style.display = 'none';
+        });
+
+        // ===== BUSQUEDA =====
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const folio = document.getElementById('folio').value.trim();
+
+            if (!validarFolio(folio)) {
+                document.getElementById('folioError').style.display = 'block';
+                document.getElementById('folio').focus();
+                return;
+            }
+
+            document.getElementById('folioError').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+
+            document.getElementById('loadingMessage').style.display = 'block';
+            document.getElementById('resultsContainer').style.display = 'none';
+
+            setTimeout(() => {
+                document.getElementById('loadingMessage').style.display = 'none';
+                const datos = datosEjemplo[folio];
+
+                if (datos) {
+                    mostrarResultados(datos);
+                } else {
+                    document.getElementById('errorMessage').style.display = 'block';
+                }
+            }, 900);
+        });
+
+        function mostrarResultados(datos) {
+            const grid = document.getElementById('resultsGrid');
+            grid.innerHTML = '';
+
+            for (const [clave, valor] of Object.entries(datos)) {
+                const item = document.createElement('div');
+                item.className = 'result-item';
+                item.innerHTML = `
+                    <div class="result-label">${clave}</div>
+                    <div class="result-value">${valor}</div>
+                `;
+                grid.appendChild(item);
+            }
+
+            document.getElementById('resultsContainer').style.display = 'block';
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== INICIO: sin folio precargado y mensaje en consola (opcional) =====
+        window.addEventListener('DOMContentLoaded', function() {
+            // El campo queda vacío, solo el placeholder
+            document.getElementById('folio').value = '';
+            document.getElementById('folio').focus();
+        });
+    </script>
+</body>
+</html>
